@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {EU_ALLERGENS,conversionFactor,packageQuantityInBase,effectiveUnitPrice,netQuantity,grossQuantityForNet,propagatedAllergens} from '../src/modules/restaurant/kitchenProduction.mjs';
+test('unit conversions stay within compatible dimensions',()=>{assert.equal(conversionFactor('g','Kg'),.001);assert.equal(conversionFactor('cl','L'),.01);assert.equal(conversionFactor('pièce','Kg'),null);assert.equal(conversionFactor('pièce','Kg',{weightPerPiece:250}),.25);});
+test('package carton conversion uses explicit net weight and base',()=>{assert.equal(packageQuantityInBase({quantity:6,packageUnit:'carton',baseUnit:'kg',weightPerPiece:500}),3);assert.equal(packageQuantityInBase({quantity:1,packageUnit:'carton',baseUnit:'kg'}),null);assert.equal(effectiveUnitPrice({unite:'kg',prixAchatConditionnementHT:12,quantiteConditionnement:6,uniteConditionnement:'carton',poidsUnitaire:500}),4);});
+test('yield controls gross and net quantities with validation',()=>{assert.equal(netQuantity(100,80),80);assert.equal(grossQuantityForNet(80,80),100);assert.equal(netQuantity(5,0),null);});
+test('allergens propagate through subrecipes, without duplicates, in EU list order',()=>{assert.equal(EU_ALLERGENS.length,14);const ingredients=[{id:'i',allergenes:['Œufs']}];const recipes=[{id:'base',allergenes:['Soja'],ingredients:[{ingredientId:'i'}]},{id:'dish',ingredients:[{recetteId:'base'},{ingredientId:'i'}]}];assert.deepEqual(propagatedAllergens(recipes[1],recipes,ingredients),['Œufs','Soja']);});

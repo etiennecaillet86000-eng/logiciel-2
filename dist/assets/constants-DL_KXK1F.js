@@ -1,0 +1,1 @@
+const s=["Entrée","Plats","Snacking","Boisson","Dessert","Accompagnement","Formules"],e=["Viandes & Volailles","Marée","B.O.F","Fruits & Légumes","Épicerie Sèche","Épicerie Sucrée","Boissons","Surgelés","Autres"],n=["Kg","L","U"];export{e as I,n as M,s as R};

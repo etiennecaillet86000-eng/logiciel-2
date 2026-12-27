@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {sortedPriceHistory,appendPriceChange,latestPrice,priceVariation,simplePricePolyline} from '../src/modules/restaurant/priceHistory.mjs';
+test('historique prix trié par date et métadonnées conservées',()=>{const h=appendPriceChange([{id:'2',ingredientId:'i',date:'2026-02-01',prixHT:12,factureId:'F',fournisseur:'Marché'}],{id:'1',ingredientId:'i',date:'2026-01-01',prixHT:10,source:'manuel'});const rows=sortedPriceHistory(h,'i');assert.deepEqual(rows.map(x=>x.prixHT),[10,12]);assert.equal(rows[1].source,'facture');assert.equal(latestPrice(h,'i').prixHT,12);});
+test('variation période et courbe simple',()=>{const h=[{id:'1',ingredientId:'i',date:'2026-01-01',prixHT:10},{id:'2',ingredientId:'i',date:'2026-03-20',prixHT:12}];assert.equal(priceVariation(h,'i',90,'2026-03-25').variationPct,20);assert.match(simplePricePolyline(sortedPriceHistory(h,'i')),/^8,64 272,8$/);});
